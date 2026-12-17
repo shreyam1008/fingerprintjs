@@ -4,19 +4,20 @@ You can exclude built-in entropy components and add custom entropy components,
 for example, when a component is too unstable for your needs.
 Use the built-in hash function to hash your custom list of components.
 
-An example of component exclusion:
+Moving a browser window between monitors can change `screenResolution` and `screenFrame`.
+Even monitors with the same resolution can have different `screenFrame` values because of their positions on the desktop.
+To ignore these differences, exclude both components when computing a custom identifier.
+This can make different browsers harder to distinguish.
 
 ```js
 // ...
 
 const result = await fp.get()
-
-// The `languages` and `audio` components will be excluded
-const { languages, audio, ...components } = result.components
-
-// Optionally, you can make a visitor identifier from your custom list of components
-const visitorId = FingerprintJS.hashComponents(components)
+const { screenResolution, screenFrame, ...components } = result.components
+const customVisitorId = FingerprintJS.hashComponents(components)
 ```
+
+This leaves `result.visitorId` unchanged. Other components can still cause `customVisitorId` to change.
 
 An example of component addition:
 
